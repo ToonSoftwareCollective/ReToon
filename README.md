@@ -11,6 +11,15 @@ until the Toon restarts; a restart goes back to the original software unless
 System, Starting up). That way you can try ReToon first and keep it once it
 does what you want.
 
+## ReToon repositories
+
+| Repository | What is in it |
+|---|---|
+| **ReToon** (this one) | The setup app for the original Toon software: installs ReToon on a rooted Toon 2 or Toon 1. Start here. Issues and ideas for ReToon go here too. |
+| [ReToon-images](https://github.com/ToonSoftwareCollective/ReToon-images) | ReToon itself: one release per version with the system images that the setup app installs and the Toon's own updates download, plus the documentation and the source. |
+| [ReToon-apps](https://github.com/ToonSoftwareCollective/ReToon-apps) | Apps that run on ReToon and draw their own card on the screen, installed from the Toon's web interface. Also how to write your own app. |
+| [ReToon-esphome](https://github.com/ToonSoftwareCollective/ReToon-esphome) | ESPHome configurations to use with ReToon, such as OpenTherm over WiFi for the boiler. The Toon's web interface makes the configuration that uses them. |
+
 ## What ReToon does
 
 ReToon replaces the Toon's software with its own system. Everything is set up
