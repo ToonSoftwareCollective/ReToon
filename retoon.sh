@@ -321,8 +321,17 @@ if [ -n "$missing" ]; then
 	url=$(head -n 1 "$APP/source.url" 2>/dev/null | tr -d '\r\n')
 	[ -s "$ARCHIVE" ] || [ -n "$images" ] || [ -n "$url" ] ||
 		fail "Files are missing and the app has no download address (images.url)."
+	# If /mnt/data is short on space, drop stale $OS files that are about to be
+	# replaced first (e.g. another ReToon version already on a Toon 1's flash).
 	free=$(df -k /mnt/data | tail -n 1 | awk '{print $4}')
 	need=60000; [ $BOARD = toon1 ] && need=15000	# kB: what gets unpacked
+	if [ "$free" -le $need ]; then
+		for f in $missing; do
+			p=$(home_of $f)
+			case "$p" in "$OS"/*) rm -f "$p" ;; esac
+		done
+		free=$(df -k /mnt/data | tail -n 1 | awk '{print $4}')
+	fi
 	[ "$free" -gt $need ] || fail "Not enough room on the data partition."
 	mkdir -p $OS/download
 	again="Install the app again."
