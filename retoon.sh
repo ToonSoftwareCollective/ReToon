@@ -330,6 +330,7 @@ if [ -n "$missing" ]; then
 			p=$(home_of $f)
 			case "$p" in "$OS"/*) rm -f "$p" ;; esac
 		done
+		sync
 		free=$(df -k /mnt/data | tail -n 1 | awk '{print $4}')
 	fi
 	[ "$free" -gt $need ] || fail "Not enough room on the data partition."
