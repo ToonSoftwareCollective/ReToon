@@ -1,3 +1,8 @@
+1.0.19
+- Installing again when the data partition is nearly full: the old ReToon
+  files that are about to be replaced are removed first, so the install no
+  longer stops with "Not enough room on the data partition". (Thanks to
+  ToonzDev, ReToon #36.)
 1.0.18
 - Toon 2: no WiFi after starting ReToon on Toons with the oldest original
   software. Its WiFi settings tell the chip to use an external 32 kHz
